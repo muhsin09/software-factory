@@ -1,40 +1,33 @@
-# Software Factory
+# 🤖 AI-Native Software Factory: The "Validator" Ops
 
-**Software Factory**, yazılım gereksinim dokümanlarını (Spec) otomatik olarak analiz eden ve bunları yönetilebilir teknik görevlere (GitHub Issues) dönüştüren yapay zeka destekli bir araçtır.
+![Build Status](https://img.shields.io/badge/Status-Autonomous-success)
+![AI Model](https://img.shields.io/badge/AI%20Model-Gemini%201.5%20Pro-blue)
+![Architecture](https://img.shields.io/badge/Architecture-GitOps-orange)
 
-## 🚀 Özellikler
+> **"Kod yazmayı bıraktım, yazılım yönetmeye başladım."**
 
-- **AI Destekli Analiz**: Google Gemini modelini kullanarak detaylı gereksinim dokümanlarını analiz eder.
-- **Otomatik Issue Oluşturma**: Analiz edilen gereksinimleri otomatik olarak GitHub Issue'larına dönüştürür.
-- **Yapılandırılmış Çıktı**: Her issue için başlık, detaylı açıklama, kabul kriterleri ve etiketler oluşturur.
+Bu proje, geleneksel yazılım geliştirme süreçlerini tamamen otomatize eden, **AI-Native** (Yapay Zeka Yerlisi) bir çalışma alanıdır. Burada insan müdahalesi minimuma indirilmiş olup, benim rolüm "Geliştirici" değil, **"Doğrulayıcı" (Validator) ve Mimar**'dır.
 
-## 🛠 Kurulum
+## 🚀 Proje Felsefesi
 
-Projenin çalışabilmesi için aşağıdaki çevre değişkenlerinin (Environment Variables) tanımlanmış olması gerekir:
+Geleneksel döngüde bir insan; gereksinimi yazar, kodu yazar, testi yazar ve deploy eder.
+**Bu fabrikada ise:**
+1.  **Ben** ne istediğimi tarif ederim (Spec).
+2.  **AI (Gemini)** bunu teknik iş paketlerine böler (PM).
+3.  **AI (Agent)** kodu yazar ve PR açar (Developer).
+4.  **Ben** sadece sonucu inceler ve onay butonuna basarım (Validator).
 
-- `GEMINI_API_KEY`: Google Gemini API anahtarı.
-- `GITHUB_TOKEN`: GitHub API erişim token'ı (Repo okuma/yazma izni gereklidir).
-- `GITHUB_REPOSITORY`: İşlem yapılacak GitHub deposu (Örn: `kullanici/repo`).
+## 🛠️ Mimari ve İş Akışı
 
-## 📦 Kullanım
+Sistem, **GitOps** prensipleri üzerine kuruludur. Her şey (dokümantasyon, görevler, kod) tek bir Git reposunda yaşar.
 
-1. **Gereksinim Dokümanı Hazırlama**: Proje gereksinimlerini Markdown formatında hazırlayın.
-2. **Onaylama**: Hazırladığınız dosyayı `specs/approved/` klasörüne ekleyin.
-3. **Çalıştırma**: Script, en son eklenen dosyayı otomatik olarak algılar ve işler.
-
-```bash
-python scripts/ai_pm.py
-```
-
-## 📂 Proje Yapısı
-
-- `scripts/ai_pm.py`: Ana uygulama scripti.
-- `.github/workflows/`: GitHub Actions otomasyon dosyaları.
-- `specs/approved/`: İşlenecek gereksinim dokümanlarının bulunduğu klasör.
-
-## 🤝 Katkıda Bulunma
-
-1. Bu repoyu forklayın.
-2. Yeni bir özellik dalı (feature branch) oluşturun.
-3. Değişikliklerinizi commitleyin ve pushlayın.
-4. Bir Pull Request oluşturun.
+```mermaid
+graph TD
+    A[🧑‍💻 Ben (Mimar)] -->|1. Fikri Yaz| B(specs/approved/*.md)
+    B -->|Trigger| C{GitHub Actions}
+    C -->|2. Analiz Et| D[🤖 Gemini AI (PM)]
+    D -->|3. Ticket Oluştur| E[GitHub Issues]
+    E -->|4. Kodu Yaz| F[🤖 AI Developer Agent]
+    F -->|5. PR Aç| G[Pull Request]
+    G -->|6. İncele & Onayla| A
+    A -->|7. Merge| H[🚀 Production]
