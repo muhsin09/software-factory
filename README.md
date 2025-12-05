@@ -24,11 +24,11 @@ Sistem, **GitOps** prensipleri üzerine kuruludur. Her şey (dokümantasyon, gö
 
 ```mermaid
 graph TD
-    A[🧑‍💻 Ben (Mimar)] -->|1. Fikri Yaz| B(specs/approved/*.md)
-    B -->|Trigger| C{GitHub Actions}
-    C -->|2. Analiz Et| D[🤖 Gemini AI (PM)]
-    D -->|3. Ticket Oluştur| E[GitHub Issues]
-    E -->|4. Kodu Yaz| F[🤖 AI Developer Agent]
-    F -->|5. PR Aç| G[Pull Request]
-    G -->|6. İncele & Onayla| A
-    A -->|7. Merge| H[🚀 Production]
+    A["🧑‍💻 Ben (Mimar)"] -->|"1. Fikri Yaz"| B("specs/approved/*.md")
+    B -->|"Trigger"| C{"GitHub Actions"}
+    C -->|"2. Analiz Et"| D["🤖 Gemini AI (PM)"]
+    D -->|"3. Ticket Oluştur"| E["GitHub Issues"]
+    E -->|"4. Kodu Yaz"| F["🤖 AI Developer Agent"]
+    F -->|"5. PR Aç"| G["Pull Request"]
+    G -->|"6. İncele & Onayla"| A
+    A -->|"7. Merge"| H["🚀 Production"]
