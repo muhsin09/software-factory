@@ -4,7 +4,7 @@
 ![AI Model](https://img.shields.io/badge/AI%20Model-Gemini%201.5%20Pro-blue)
 ![Architecture](https://img.shields.io/badge/Architecture-GitOps-orange)
 
-> **"Kod yazmayı bıraktım, yazılım yönetmeye başladım."**
+> **"Kod yazmayı bırakıp, yazılım yönetmeye..."**
 
 Bu proje, geleneksel yazılım geliştirme süreçlerini tamamen otomatize eden, **AI-Native** (Yapay Zeka Yerlisi) bir çalışma alanıdır. Burada insan müdahalesi minimuma indirilmiş olup, benim rolüm "Geliştirici" değil, **"Doğrulayıcı" (Validator) ve Mimar**'dır.
 
@@ -20,6 +20,7 @@ Geleneksel döngüde bir insan; gereksinimi yazar, kodu yazar, testi yazar ve de
 ## 🛠️ Mimari ve İş Akışı
 
 Sistem, **GitOps** prensipleri üzerine kuruludur. Her şey (dokümantasyon, görevler, kod) tek bir Git reposunda yaşar.
+
 
 ```mermaid
 graph TD
